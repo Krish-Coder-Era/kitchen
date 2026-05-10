@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Business | Premium Dining Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --gold: #d4af37;
+        }
+
+        .tail-container {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .hero-bg {
+            background-size: cover;
+            background-position: center;
+            transition: all 1.5s ease-in-out;
+        }
+
+        .sharp-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sharp-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgb(0 0 0 / 0.4);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #d4af37;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .menu-item {
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:hover {
+            background-color: #18181b;
+        }
+    </style>
+</head>
+
+<body class="tail-container bg-zinc-950 text-white overflow-x-hidden">
+
+    <!-- Progress Bar -->
+    <div id="progress-bar"
+        class="fixed top-0 left-0 h-1 bg-gradient-to-r from-amber-400 to-yellow-400 z-50 transition-all"></div>
+
+    <!-- NAVBAR -->
+    <nav class="bg-black border-b border-zinc-800 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="flex items-center justify-between px-8 py-6">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 border-2 border-[#d4af37] flex items-center justify-center text-2xl">🍽️</div>
+                    <h1 class="heading-font text-3xl tracking-tighter font-medium">YOUR BUSINESS</h1>
+                </div>
+
+                <div class="hidden md:flex items-center gap-x-10 text-sm uppercase tracking-widest font-medium">
+                    <a href="#menu" onclick="smoothScrollTo('menu')" class="nav-link cursor-pointer">MENU</a>
+                    <a href="#categories" onclick="smoothScrollTo('categories')"
+                        class="nav-link cursor-pointer">CATEGORIES</a>
+                    <a href="#ambience" onclick="smoothScrollTo('ambience')"
+                        class="nav-link cursor-pointer">AMBIENCE</a>
+                    <a href="#chefs" onclick="smoothScrollTo('chefs')" class="nav-link cursor-pointer">CHEFS</a>
+                    <a href="#about" onclick="smoothScrollTo('about')" class="nav-link cursor-pointer">ABOUT</a>
+                </div>
+
+                <div class="flex items-center gap-x-6">
+                    <button onclick="toggleSearch()" class="text-xl hover:text-[#d4af37] transition-colors">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO - Ambience Image Slider -->
+    <section class="relative h-screen flex items-center">
+        <div id="slider" class="hero-bg absolute inset-0"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80"></div>
+
+        <div class="max-w-screen-2xl mx-auto px-8 md:px-16 relative z-10">
+            <div class="max-w-2xl">
+                <p class="uppercase tracking-[4px] text-amber-400 text-sm mb-4 font-medium">ESTABLISHED 2024 • MUMBAI
+                </p>
+                <h1 class="heading-font text-6xl md:text-7xl lg:text-8xl leading-none font-light tracking-tighter mb-6">
+                    ELEGANCE IN<br>EVERY BITE
+                </h1>
+                <p class="text-xl text-zinc-300 mb-10 max-w-md">
+                    Premium fine dining experience with meticulously crafted dishes using the finest ingredients.
+                </p>
+                <button onclick="smoothScrollTo('menu')"
+                    class="border border-white hover:bg-white hover:text-black px-12 py-6 uppercase tracking-widest text-sm font-semibold transition-all duration-300">
+                    EXPLORE MENU
+                </button>
+            </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="absolute bottom-16 left-1/2 flex gap-4 z-20">
+            <button onclick="prevSlide()"
+                class="w-12 h-12 border border-white/60 hover:border-white flex items-center justify-center text-xl transition">←</button>
+            <button onclick="nextSlide()"
+                class="w-12 h-12 border border-white/60 hover:border-white flex items-center justify-center text-xl transition">→</button>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories" class="py-24 bg-white text-black">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="mb-12">
+                <span class="uppercase text-xs tracking-widest text-amber-500">Our Offerings</span>
+                <h2 class="heading-font text-5xl tracking-tighter">Categories</h2>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Categories repeated with sharp edges -->
+                <div class="sharp-card group cursor-pointer border border-zinc-200 hover:border-amber-400 p-3">
+                    <div class="overflow-hidden">
+                        <img src="https://picsum.photos/id/292/800/1000" alt="Starters"
+                            class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="pt-6 px-2">
+                        <h3 class="text-2xl font-medium">Starters</h3>
+                        <p class="text-zinc-500">Irresistible appetizers</p>
+                    </div>
+                </div>
+                <div class="sharp-card group cursor-pointer border border-zinc-200 hover:border-amber-400 p-3">
+                    <div class="overflow-hidden">
+                        <img src="https://picsum.photos/id/431/800/1000" alt="Mains"
+                            class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="pt-6 px-2">
+                        <h3 class="text-2xl font-medium">Main Course</h3>
+                        <p class="text-zinc-500">Signature creations</p>
+                    </div>
+                </div>
+                <div class="sharp-card group cursor-pointer border border-zinc-200 hover:border-amber-400 p-3">
+                    <div class="overflow-hidden">
+                        <img src="https://picsum.photos/id/870/800/1000" alt="Desserts"
+                            class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="pt-6 px-2">
+                        <h3 class="text-2xl font-medium">Desserts</h3>
+                        <p class="text-zinc-500">Sweet finale</p>
+                    </div>
+                </div>
+                <div class="sharp-card group cursor-pointer border border-zinc-200 hover:border-amber-400 p-3">
+                    <div class="overflow-hidden">
+                        <img src="https://picsum.photos/id/106/800/1000" alt="Beverages"
+                            class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="pt-6 px-2">
+                        <h3 class="text-2xl font-medium">Beverages</h3>
+                        <p class="text-zinc-500">Curated selection</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION - Expanded with many items -->
+    <section id="menu" class="py-24 bg-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="heading-font text-5xl tracking-tighter mb-4 text-center">Signature Menu</h2>
+            <p class="text-center text-zinc-400 mb-16">Handcrafted with love using premium ingredients</p>
+
+            <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Populated by JS - Many items added -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CHEFS SECTION -->
+    <section id="chefs" class="py-24 bg-white text-black">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="heading-font text-5xl tracking-tighter mb-12 text-center">Our Master Chefs</h2>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="text-center">
+                    <img src="https://picsum.photos/id/64/600/600"
+                        class="w-64 h-64 mx-auto rounded-full object-cover mb-6">
+                    <h3 class="text-2xl font-medium">Chef Arjun Rao</h3>
+                    <p class="text-amber-500">Executive Chef • 18 years experience</p>
+                </div>
+                <div class="text-center">
+                    <img src="https://picsum.photos/id/201/600/600"
+                        class="w-64 h-64 mx-auto rounded-full object-cover mb-6">
+                    <h3 class="text-2xl font-medium">Chef Priya Sharma</h3>
+                    <p class="text-amber-500">Pastry Chef • Award Winning</p>
+                </div>
+                <div class="text-center">
+                    <img src="https://picsum.photos/id/251/600/600"
+                        class="w-64 h-64 mx-auto rounded-full object-cover mb-6">
+                    <h3 class="text-2xl font-medium">Chef Vikram Singh</h3>
+                    <p class="text-amber-500">Sous Chef • Indian & Continental</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AMBIENCE -->
+    <section id="ambience" class="py-24 bg-black">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="heading-font text-5xl tracking-tighter mb-12">Our Ambience</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="https://picsum.photos/id/1015/800/800"
+                    class="aspect-square object-cover hover:scale-105 transition-transform">
+                <img src="https://picsum.photos/id/133/800/800"
+                    class="aspect-square object-cover hover:scale-105 transition-transform">
+                <img src="https://picsum.photos/id/201/800/800"
+                    class="aspect-square object-cover hover:scale-105 transition-transform">
+                <img src="https://picsum.photos/id/251/800/800"
+                    class="aspect-square object-cover hover:scale-105 transition-transform">
+                <img src="https://picsum.photos/id/870/800/800"
+                    class="aspect-square object-cover hover:scale-105 transition-transform">
+                <img src="https://picsum.photos/id/431/800/800"
+                    class="aspect-square object-cover hover:scale-105 transition-transform">
+                <img src="https://picsum.photos/id/106/800/800"
+                    class="aspect-square object-cover hover:scale-105 transition-transform">
+                <img src="https://picsum.photos/id/292/800/800"
+                    class="aspect-square object-cover hover:scale-105 transition-transform">
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-24 bg-white text-black">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="heading-font text-5xl tracking-tighter mb-12 text-center">What Our Guests Say</h2>
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-zinc-100 p-8">
+                    <p class="italic">"The best fine dining experience in the city. Every dish was perfect."</p>
+                    <div class="mt-8 font-medium">— Rahul Mehra, Mumbai</div>
+                </div>
+                <div class="bg-zinc-100 p-8">
+                    <p class="italic">"Outstanding service and unbelievable flavors. Highly recommended!"</p>
+                    <div class="mt-8 font-medium">— Ananya Kapoor, Delhi</div>
+                </div>
+                <div class="bg-zinc-100 p-8">
+                    <p class="italic">"The ambience and food both are world class. A memorable evening."</p>
+                    <div class="mt-8 font-medium">— Sameer Khan, Bangalore</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 bg-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <img src="https://picsum.photos/id/870/900/1100" alt="Our Story" class="w-full">
+                </div>
+                <div class="md:col-span-7">
+                    <span class="uppercase text-xs tracking-widest text-amber-500">Since 2024</span>
+                    <h2 class="heading-font text-6xl leading-none tracking-tighter mt-3 mb-8">
+                        Passion on every plate
+                    </h2>
+                    <div class="prose prose-zinc max-w-none">
+                        <p>Your Business was founded with a vision to deliver exceptional culinary experiences. We
+                            source the finest ingredients and combine them with expert craftsmanship.</p>
+                        <p>Our team of passionate chefs brings together traditional techniques with modern innovation to
+                            create memorable dining moments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-20 border-t border-zinc-900">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-y-12">
+                <div>
+                    <div class="flex items-center gap-x-3 mb-6">
+                        <div class="w-9 h-9 border-2 border-[#d4af37] flex items-center justify-center text-2xl">🍽️
+                        </div>
+                        <h1 class="heading-font text-3xl tracking-tighter">YOUR BUSINESS</h1>
+                    </div>
+                    <p class="text-sm text-zinc-400">Premium Fine Dining</p>
+                </div>
+                <!-- More footer columns -->
+                <div>
+                    <div class="uppercase text-xs tracking-widest mb-6">Quick Links</div>
+                    <div class="space-y-3 text-sm">
+                        <p class="hover:text-amber-400 cursor-pointer">Menu</p>
+                        <p class="hover:text-amber-400 cursor-pointer">Reservations</p>
+                        <p class="hover:text-amber-400 cursor-pointer">Private Dining</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="uppercase text-xs tracking-widest mb-6">Locations</div>
+                    <div class="space-y-3 text-sm">
+                        <p>Mumbai • Delhi • Bangalore</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="uppercase text-xs tracking-widest mb-6">Contact</div>
+                    <div class="space-y-3 text-sm">
+                        <p>+91 99999 99999</p>
+                        <p>hello@yourbusiness.in</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="uppercase text-xs tracking-widest mb-6">Follow Us</div>
+                    <div class="flex gap-x-6 text-3xl">
+                        <i class="fa-brands fa-instagram cursor-pointer hover:text-amber-400"></i>
+                        <i class="fa-brands fa-facebook cursor-pointer hover:text-amber-400"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-xs text-zinc-500 mt-20">
+                © 2026 Your Business • All Rights Reserved
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ====================== AMBIENCE SLIDER ======================
+        const slides = [
+            'https://picsum.photos/id/1080/2000/1200',
+            'https://picsum.photos/id/201/2000/1200',
+            'https://picsum.photos/id/431/2000/1200',
+            'https://picsum.photos/id/870/2000/1200',
+            'https://picsum.photos/id/1015/2000/1200'
+        ];
+        let currentSlide = 0;
+
+        function showSlide() {
+            document.getElementById('slider').style.backgroundImage =
+                `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('${slides[currentSlide]}')`;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide();
+        }
+
+        // ====================== EXTENDED MENU ITEMS ======================
+        let products = [
+            { name: "Truffle Mushroom Risotto", price: 890 },
+            { name: "Butter Garlic Prawns", price: 950 },
+            { name: "Classic Butter Chicken", price: 720 },
+            { name: "Grilled Lamb Chops", price: 1250 },
+            { name: "Smoked Salmon Crostini", price: 680 },
+            { name: "Truffle Fries", price: 420 },
+            { name: "Paneer Tikka Masala", price: 650 },
+            { name: "Chocolate Lava Cake", price: 450 },
+            { name: "Blueberry Cheesecake", price: 480 },
+            { name: "Saffron Mango Lassi", price: 280 },
+            { name: "Espresso Martini", price: 520 },
+            { name: "Grilled Sea Bass", price: 1150 },
+            { name: "Wild Mushroom Soup", price: 380 },
+            { name: "Crispy Calamari", price: 720 },
+            { name: "Tandoori Chicken Tikka", price: 680 },
+            { name: "Beef Wellington", price: 1450 },
+            { name: "Vegan Buddha Bowl", price: 590 },
+            { name: "Pistachio Kulfi", price: 320 },
+            { name: "Classic Tiramisu", price: 420 },
+            { name: "Signature Old Fashioned", price: 580 }
+        ];
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            products.forEach(product => {
+                const card = `
+                    <div class="sharp-card bg-zinc-900 border border-zinc-800 p-6 hover:border-amber-400 transition-all cursor-pointer">
+                        <div class="h-56 bg-zinc-800 mb-6 flex items-center justify-center text-7xl">🍽️</div>
+                        <h3 class="font-medium text-lg leading-tight">${product.name}</h3>
+                        <p class="text-2xl text-amber-400 mt-4">₹${product.price}</p>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        function smoothScrollTo(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                const offset = 80;
+                const topPos = el.getBoundingClientRect().top + window.scrollY - offset;
+                window.scrollTo({ top: topPos, behavior: 'smooth' });
+            }
+        }
+
+        function toggleMobileMenu() {
+            alert("Mobile menu coming soon");
+        }
+
+        function toggleSearch() {
+            alert("Search feature coming soon");
+        }
+
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById("progress-bar").style.width = scrollPercent + "%";
+        });
+
+        // Initialize everything
+        window.onload = () => {
+            showSlide();
+            renderProducts();
+            setInterval(nextSlide, 4800);
+
+            console.log('%cYour Business Premium Website Loaded Successfully', 'color:#d4af37; font-size:14px');
+        };
+    </script>
+</body>
+
+</html>
